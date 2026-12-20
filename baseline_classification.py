@@ -1,3 +1,4 @@
+#libraries import
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.impute import SimpleImputer
@@ -7,7 +8,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report, recall_score, roc_auc_score
 
-# 1. Load dataset (update path to your downloaded CSV)
+# 1. Loading the dataset (update path to your downloaded CSV this is for my laptop)
 df = pd.read_csv("data/Drinking_Water_Quality_Distribution_Monitoring_Data.csv")
 
 features = [
@@ -17,7 +18,7 @@ features = [
 ]
 target_col = "Coliform (Quanti-Tray) (MPN /100mL)"
 
-# 2. Clean numeric columns & create binary contamination label
+# 2. Data preprocessing: Clean numeric columns & create binary contamination label
 df = df.dropna(subset=[target_col]).copy()
 for col in features:
     df[col] = pd.to_numeric(df[col], errors="coerce")
@@ -50,6 +51,7 @@ for name, clf in models.items():
     preds = pipe.predict(X_test)
     probs = pipe.predict_proba(X_test)[:, 1]
 
+#Final results checking    
     print(f"\n=== {name} ===")
     print(f"Recall (Sensitivity): {recall_score(y_test, preds):.3f}")
     print(f"ROC-AUC:              {roc_auc_score(y_test, probs):.3f}")
